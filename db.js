@@ -23,4 +23,22 @@ db.run(`
   )
 `);
 
+// =========================
+// 월별 예산 테이블 생성
+// =========================
+
+db.run(`
+  CREATE TABLE IF NOT EXISTS budgets (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    month TEXT NOT NULL UNIQUE,
+    amount INTEGER NOT NULL CHECK(amount > 0)
+  )
+`, (error) => {
+  if (error) {
+    console.error("예산 테이블 생성 실패:", error.message);
+  } else {
+    console.log("예산 테이블 준비 완료");
+  }
+});
+
 module.exports = db;

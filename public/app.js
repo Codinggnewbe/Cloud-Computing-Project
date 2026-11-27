@@ -14,6 +14,18 @@ const categories = {
 
 let categoryChart = null;
 
+// 월별 예산 관리 변수
+
+const budgetForm =
+  document.getElementById("budget-form");
+
+const budgetAmountInput =
+  document.getElementById("budget-amount");
+
+let monthlyBudget = 0;
+let currentMonthlyExpense = 0;
+let budgetLoaded = false;
+
 // =========================
 // 카테고리 설정
 // =========================
@@ -123,6 +135,10 @@ async function loadTransactions() {
 
     document.getElementById("balance-total").textContent =
       formatMoney(income - expense);
+
+    // 월별 예산 관리 갱신
+    currentMonthlyExpense = expense;
+    updateBudgetUI();
 
     // 소비 분석 기능 실행
     analyzeTransactions(transactions);
@@ -470,12 +486,275 @@ function generateReport(
 }
 
 // =========================
+// 월별 예산 조회
+// =========================
+
+async function loadBudget() {
+  try {
+    const currentMonth =
+      getLocalDate().slice(0, 7);
+
+    const response = await fetch(
+      `/api/budgets/${currentMonth}`
+    );
+
+    if (!response.ok) {
+      throw new Error("예산 조회 실패");
+    }
+
+    const budget = await response.json();
+
+    monthlyBudget = Number(budget.amount);
+    budgetLoaded = true;
+
+    budgetAmountInput.value =
+      monthlyBudget > 0 ? monthlyBudget : "";
+
+    const [year, month] = currentMonth.split("-");
+
+    document.getElementById(
+      "budget-month"
+    ).textContent =
+      `${year}년 ${Number(month)}월`;
+
+    updateBudgetUI();
+
+  } catch (error) {
+    console.error(error);
+
+    budgetLoaded = false;
+
+    updateBudgetUI();
+  }
+}
+
+// =========================
+// 예산 화면 갱신
+// =========================
+
+function updateBudgetUI() {
+
+  const budgetTotal =
+    document.getElementById("budget-total");
+
+  const budgetExpense =
+    document.getElementById("budget-expense");
+
+  const budgetRemaining =
+    document.getElementById("budget-remaining");
+
+  const budgetRate =
+    document.getElementById("budget-rate");
+
+  const progressBar =
+    document.getElementById("budget-progress-bar");
+
+  const message =
+    document.getElementById("budget-message");
+
+  budgetExpense.textContent =
+    formatMoney(currentMonthlyExpense);
+
+  // 예산 조회가 완료되지 않은 경우
+
+  if (!budgetLoaded) {
+
+    budgetTotal.textContent = "-";
+    budgetRemaining.textContent = "-";
+    budgetRate.textContent = "-";
+
+    progressBar.style.width = "0%";
+
+    progressBar.setAttribute(
+      "aria-valuenow", "0"
+    );
+
+    message.textContent =
+      "예산 정보를 불러오지 못했거나 조회 중입니다.";
+
+    message.style.color = "#64748b";
+
+    return;
+  }
+
+  budgetTotal.textContent =
+    formatMoney(monthlyBudget);
+
+  // 예산이 설정되지 않은 경우
+
+  if (monthlyBudget === 0) {
+
+    budgetRemaining.textContent = "-";
+    budgetRemaining.style.color = "#64748b";
+
+    budgetRate.textContent = "미설정";
+    budgetRate.style.color = "#64748b";
+
+    progressBar.style.width = "0%";
+
+    progressBar.setAttribute(
+      "aria-valuenow", "0"
+    );
+
+    message.textContent =
+      "이번 달 예산을 설정해 주세요.";
+
+    message.style.color = "#64748b";
+
+    return;
+  }
+
+  // 남은 예산 및 사용률 계산
+
+  const remaining =
+    monthlyBudget - currentMonthlyExpense;
+
+  const usageRate =
+    (currentMonthlyExpense / monthlyBudget) * 100;
+
+  budgetRemaining.textContent =
+    formatMoney(remaining);
+
+  budgetRate.textContent =
+    `${usageRate.toFixed(1)}%`;
+
+  progressBar.style.width =
+    `${Math.min(usageRate, 100)}%`;
+
+  progressBar.setAttribute(
+    "aria-valuenow",
+    String(Math.min(usageRate, 100))
+  );
+
+  // 예산 상태에 따른 경고 표시
+
+  let statusColor;
+  let statusMessage;
+
+  if (usageRate > 100) {
+
+    statusColor = "#dc2626";
+
+    statusMessage =
+      `설정한 예산을 ` +
+      `${formatMoney(Math.abs(remaining))} ` +
+      `초과했습니다.`;
+
+  } else if (usageRate === 100) {
+
+    statusColor = "#dc2626";
+
+    statusMessage =
+      "설정한 예산을 모두 사용했습니다.";
+
+  } else if (usageRate >= 80) {
+
+    statusColor = "#f59e0b";
+
+    statusMessage =
+      "예산의 80% 이상을 사용했습니다. " +
+      "지출에 주의하세요.";
+
+  } else {
+
+    statusColor = "#16a34a";
+
+    statusMessage =
+      "아직 예산에 여유가 있습니다.";
+
+  }
+
+  budgetRemaining.style.color = statusColor;
+  budgetRate.style.color = statusColor;
+
+  progressBar.style.backgroundColor =
+    statusColor;
+
+  message.textContent = statusMessage;
+  message.style.color = statusColor;
+}
+
+// =========================
+// 월별 예산 저장
+// =========================
+
+budgetForm.addEventListener(
+  "submit",
+  async (event) => {
+
+    event.preventDefault();
+
+    const amount =
+      Number(budgetAmountInput.value);
+
+    if (!Number.isSafeInteger(amount) || amount <= 0) {
+
+      alert("올바른 예산 금액을 입력해 주세요.");
+
+      return;
+    }
+
+    const currentMonth =
+      getLocalDate().slice(0, 7);
+
+    try {
+
+      const response = await fetch(
+        `/api/budgets/${currentMonth}`,
+        {
+          method: "PUT",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            amount: amount
+          })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("예산 저장 실패");
+      }
+
+      const result = await response.json();
+
+      monthlyBudget = Number(result.amount);
+      budgetLoaded = true;
+
+      budgetAmountInput.value = monthlyBudget;
+
+      updateBudgetUI();
+
+      alert("이번 달 예산이 저장되었습니다.");
+
+    } catch (error) {
+
+      console.error(error);
+
+      alert("예산 저장에 실패했습니다.");
+
+    }
+  }
+);
+
+// =========================
 // 초기 실행
 // =========================
 
-typeInput.addEventListener("change", updateCategories);
+typeInput.addEventListener(
+  "change",
+  updateCategories
+);
 
 dateInput.value = getLocalDate();
 
 updateCategories();
-loadTransactions();
+
+async function initializeApp() {
+  await loadBudget();
+  await loadTransactions();
+}
+
+initializeApp();
