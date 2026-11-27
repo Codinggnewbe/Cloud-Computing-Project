@@ -105,8 +105,50 @@
         등록된 거래 내역이 없습니다.
       </p>
     </section>
+
+    <section class="panel analysis-panel">
+        <h2>소비 패턴 분석</h2>
+
+        <div class="analysis-grid">
+
+            <div class="analysis-card">
+                <h3>카테고리별 지출 비율</h3>
+
+                <div class="chart-container">
+                    <canvas id="category-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="analysis-card">
+                <h3>월별 지출 비교</h3>
+
+                <div class="comparison">
+                    <p>지난달 지출</p>
+                    <strong id="last-month-expense">0원</strong>
+
+                    <p>이번 달 지출</p>
+                    <strong id="this-month-expense">0원</strong>
+
+                    <p>지출 변화</p>
+                    <strong id="expense-change" class="change-text">
+                        0원
+                    </strong>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="report-panel">
+            <h3>자동 소비 분석 리포트</h3>
+
+            <p id="analysis-report">
+                거래 데이터를 분석하고 있습니다.
+            </p>
+        </div>
+    </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
