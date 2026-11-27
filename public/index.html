@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <title>EMM | Efficient Money Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <h1>EMM</h1>
+        <p>Efficient Money Management</p>
+      </div>
+      <span class="header-label">나의 소비 관리</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <h2>나의 금융 대시보드</h2>
+      <p>수입과 지출을 기록하고 소비 습관을 관리하세요.</p>
+    </section>
+
+    <section class="summary">
+      <div class="card">
+        <p>이번 달 수입</p>
+        <h2 id="income-total">0원</h2>
+      </div>
+      <div class="card">
+        <p>이번 달 지출</p>
+        <h2 id="expense-total">0원</h2>
+      </div>
+      <div class="card">
+        <p>이번 달 잔액</p>
+        <h2 id="balance-total">0원</h2>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>거래 내역 등록</h3>
+
+      <form id="transaction-form">
+        <div class="form-grid">
+          <label>
+            구분
+            <select id="type" required>
+              <option value="expense">지출</option>
+              <option value="income">수입</option>
+            </select>
+          </label>
+
+          <label>
+            카테고리
+            <select id="category" required></select>
+          </label>
+
+          <label>
+            금액
+            <input id="amount" type="number"
+                   min="1" step="1"
+                   placeholder="금액 입력" required>
+          </label>
+
+          <label>
+            날짜
+            <input id="date" type="date" required>
+          </label>
+        </div>
+
+        <label class="description-label">
+          내용
+          <input id="description" type="text"
+                 maxlength="100"
+                 placeholder="예: 점심 식사">
+        </label>
+
+        <button type="submit" class="primary-btn">
+          거래 내역 등록
+        </button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h3>거래 내역</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>구분</th>
+              <th>카테고리</th>
+              <th>내용</th>
+              <th>금액</th>
+              <th>관리</th>
+            </tr>
+          </thead>
+          <tbody id="transaction-list"></tbody>
+        </table>
+      </div>
+      <p id="empty-message" class="empty-message">
+        등록된 거래 내역이 없습니다.
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
