@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+
+        <meta name="viewport"
+                content="width=device-width, initial-scale=1.0">
+
+        <title>EMM | 회원가입</title>
+
+        <link rel="stylesheet" href="auth.css">
+    </head>
+
+    <body>
+
+        <main class="auth-container">
+
+            <div class="auth-brand">
+            <h1>EMM</h1>
+            <p>Efficient Money Management</p>
+            </div>
+
+            <section class="auth-card">
+
+            <h2>회원가입</h2>
+
+            <p class="auth-description">
+                효율적인 자금 관리를 시작하세요.
+            </p>
+
+            <form id="register-form">
+
+                <label for="name">이름</label>
+
+                <input
+                type="text"
+                id="name"
+                placeholder="이름을 입력하세요"
+                autocomplete="name"
+                minlength="2"
+                maxlength="30"
+                required
+                >
+
+                <label for="email">이메일</label>
+
+                <input
+                type="email"
+                id="email"
+                placeholder="이메일을 입력하세요"
+                autocomplete="email"
+                maxlength="254"
+                required
+                >
+
+                <label for="password">비밀번호</label>
+
+                <input
+                type="password"
+                id="password"
+                placeholder="8자 이상 입력하세요"
+                autocomplete="new-password"
+                minlength="8"
+                maxlength="72"
+                required
+                >
+
+                <label for="password-confirm">
+                비밀번호 확인
+                </label>
+
+                <input
+                type="password"
+                id="password-confirm"
+                placeholder="비밀번호를 다시 입력하세요"
+                autocomplete="new-password"
+                required
+                >
+
+                <button type="submit" class="auth-btn">
+                회원가입
+                </button>
+
+            </form>
+
+            <p id="auth-message"
+                class="auth-message"
+                role="status"></p>
+
+            <div class="auth-footer">
+                이미 계정이 있으신가요?
+                <a href="login.html">로그인</a>
+            </div>
+
+            </section>
+
+            <p class="copyright">
+            EMM · Efficient Money Management
+            </p>
+
+        </main>
+
+    <script src="auth.js"></script>
+
+    </body>
+</html>

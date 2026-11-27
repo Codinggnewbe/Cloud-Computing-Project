@@ -2,43 +2,156 @@ const sqlite3 = require("sqlite3").verbose();
 const path = require("path");
 
 const db = new sqlite3.Database(
-  path.join(__dirname, "money.db"),
-  (err) => {
-    if (err) {
-      console.error("DB 연결 실패:", err.message);
-    } else {
-      console.log("SQLite 데이터베이스 연결 성공");
-    }
-  }
+  path.join(__dirname, "money.db")
 );
 
-db.run(`
-  CREATE TABLE IF NOT EXISTS transactions (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    type TEXT NOT NULL,
-    category TEXT NOT NULL,
-    amount INTEGER NOT NULL,
-    description TEXT,
-    date TEXT NOT NULL
-  )
-`);
+// SQL 실행 함수
+function run(sql, params = []) {
+  return new Promise((resolve, reject) => {
+    db.run(sql, params, function (err) {
+      if (err) {
+        reject(err);
+      } else {
+        resolve({
+          lastID: this.lastID,
+          changes: this.changes
+        });
+      }
+    });
+  });
+}
 
-// =========================
-// 월별 예산 테이블 생성
-// =========================
+// 여러 데이터 조회
+function all(sql, params = []) {
+  return new Promise((resolve, reject) => {
+    db.all(sql, params, (err, rows) => {
+      if (err) {
+        reject(err);
+      } else {
+        resolve(rows);
+      }
+    });
+  });
+}
 
-db.run(`
-  CREATE TABLE IF NOT EXISTS budgets (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    month TEXT NOT NULL UNIQUE,
-    amount INTEGER NOT NULL CHECK(amount > 0)
-  )
-`, (error) => {
-  if (error) {
-    console.error("예산 테이블 생성 실패:", error.message);
-  } else {
+// 단일 데이터 조회
+function get(sql, params = []) {
+  return new Promise((resolve, reject) => {
+    db.get(sql, params, (err, row) => {
+      if (err) {
+        reject(err);
+      } else {
+        resolve(row);
+      }
+    });
+  });
+}
+
+// 데이터베이스 초기화
+async function initializeDatabase() {
+  await run("PRAGMA foreign_keys = ON");
+  await run("BEGIN TRANSACTION");
+
+  try {
+    // 회원 테이블 생성
+    await run(`
+      CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL UNIQUE,
+        password_hash TEXT NOT NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    // 기존 거래 테이블 구조 확인
+    const transactionColumns = await all(
+      "PRAGMA table_info(transactions)"
+    );
+
+    if (
+      transactionColumns.length > 0 &&
+      !transactionColumns.some(
+        column => column.name === "user_id"
+      )
+    ) {
+      await run(`
+        ALTER TABLE transactions
+        RENAME TO legacy_transactions
+      `);
+    }
+
+    // 사용자별 거래 테이블 생성
+    await run(`
+      CREATE TABLE IF NOT EXISTS transactions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        type TEXT NOT NULL
+          CHECK(type IN ('income', 'expense')),
+        category TEXT NOT NULL,
+        amount INTEGER NOT NULL CHECK(amount > 0),
+        description TEXT,
+        date TEXT NOT NULL,
+        FOREIGN KEY(user_id)
+          REFERENCES users(id) ON DELETE CASCADE
+      )
+    `);
+
+    // 기존 예산 테이블 구조 확인
+    const budgetColumns = await all(
+      "PRAGMA table_info(budgets)"
+    );
+
+    if (
+      budgetColumns.length > 0 &&
+      !budgetColumns.some(
+        column => column.name === "user_id"
+      )
+    ) {
+      await run(`
+        ALTER TABLE budgets
+        RENAME TO legacy_budgets
+      `);
+    }
+
+    // 사용자별 월별 예산 테이블 생성
+    await run(`
+      CREATE TABLE IF NOT EXISTS budgets (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        month TEXT NOT NULL,
+        amount INTEGER NOT NULL CHECK(amount > 0),
+
+        UNIQUE(user_id, month),
+
+        FOREIGN KEY(user_id)
+          REFERENCES users(id) ON DELETE CASCADE
+      )
+    `);
+
+    // 거래 조회 성능 개선
+    await run(`
+      CREATE INDEX IF NOT EXISTS idx_transactions_user_date
+      ON transactions(user_id, date)
+    `);
+
+    await run("COMMIT");
+
+    console.log("SQLite 데이터베이스 연결 성공");
+    console.log("회원 테이블 준비 완료");
+    console.log("거래 테이블 준비 완료");
     console.log("예산 테이블 준비 완료");
-  }
-});
 
-module.exports = db;
+  } catch (error) {
+    await run("ROLLBACK");
+    throw error;
+  }
+}
+
+module.exports = {
+  db,
+  run,
+  all,
+  get,
+  initializeDatabase
+};

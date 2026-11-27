@@ -64,7 +64,7 @@ function getLocalDate() {
 
 async function loadTransactions() {
   try {
-    const response = await fetch("/api/transactions");
+    const response = await apiFetch("/api/transactions");
 
     if (!response.ok) {
       throw new Error("거래 내역 조회 실패");
@@ -165,7 +165,7 @@ form.addEventListener("submit", async (event) => {
   };
 
   try {
-    const response = await fetch("/api/transactions", {
+    const response = await apiFetch("/api/transactions", {
       method: "POST",
 
       headers: {
@@ -201,7 +201,7 @@ async function deleteTransaction(id) {
   }
 
   try {
-    const response = await fetch(`/api/transactions/${id}`, {
+    const response = await apiFetch(`/api/transactions/${id}`, {
       method: "DELETE"
     });
 
@@ -494,7 +494,7 @@ async function loadBudget() {
     const currentMonth =
       getLocalDate().slice(0, 7);
 
-    const response = await fetch(
+    const response = await apiFetch(
       `/api/budgets/${currentMonth}`
     );
 
@@ -699,7 +699,7 @@ budgetForm.addEventListener(
 
     try {
 
-      const response = await fetch(
+      const response = await apiFetch(
         `/api/budgets/${currentMonth}`,
         {
           method: "PUT",
@@ -752,9 +752,59 @@ dateInput.value = getLocalDate();
 
 updateCategories();
 
+// 로그아웃 버튼
+const logoutButton =
+  document.getElementById("logout-btn");
+
+logoutButton.addEventListener("click", () => {
+
+  if (confirm("로그아웃하시겠습니까?")) {
+    logout();
+  }
+
+});
+
+// 사용자 인증 및 대시보드 초기화
 async function initializeApp() {
-  await loadBudget();
-  await loadTransactions();
+
+  if (!getToken()) {
+    logout();
+    return;
+  }
+
+  try {
+
+    const user = await getCurrentUser();
+
+    document.getElementById(
+      "user-name"
+    ).textContent = `${user.name}님`;
+
+    document.getElementById(
+      "dashboard"
+    ).hidden = false;
+
+    await loadBudget();
+    await loadTransactions();
+
+  } catch (error) {
+
+    console.error(error);
+
+    if (getToken()) {
+      alert("사용자 정보를 불러오지 못했습니다.");
+      logout();
+    }
+
+  }
 }
+
+// 뒤로 가기 등으로 캐시된 화면이 복원될 때 확인
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    document.getElementById("dashboard").hidden = true;
+    initializeApp();
+  }
+});
 
 initializeApp();

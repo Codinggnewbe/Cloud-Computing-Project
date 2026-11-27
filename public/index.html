@@ -1,230 +1,245 @@
 
 <!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-  <title>EMM | Efficient Money Management</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="header">
-    <div class="header-inner">
-      <div>
-        <h1>EMM</h1>
-        <p>Efficient Money Management</p>
-      </div>
-      <span class="header-label">나의 소비 관리</span>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="welcome">
-      <h2>나의 금융 대시보드</h2>
-      <p>수입과 지출을 기록하고 소비 습관을 관리하세요.</p>
-    </section>
-
-    <section class="summary">
-      <div class="card">
-        <p>이번 달 수입</p>
-        <h2 id="income-total">0원</h2>
-      </div>
-      <div class="card">
-        <p>이번 달 지출</p>
-        <h2 id="expense-total">0원</h2>
-      </div>
-      <div class="card">
-        <p>이번 달 잔액</p>
-        <h2 id="balance-total">0원</h2>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h3>거래 내역 등록</h3>
-
-      <form id="transaction-form">
-        <div class="form-grid">
-          <label>
-            구분
-            <select id="type" required>
-              <option value="expense">지출</option>
-              <option value="income">수입</option>
-            </select>
-          </label>
-
-          <label>
-            카테고리
-            <select id="category" required></select>
-          </label>
-
-          <label>
-            금액
-            <input id="amount" type="number"
-                   min="1" step="1"
-                   placeholder="금액 입력" required>
-          </label>
-
-          <label>
-            날짜
-            <input id="date" type="date" required>
-          </label>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>EMM | Efficient Money Management</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div>
+          <h1>EMM</h1>
+          <p>Efficient Money Management</p>
         </div>
+        <div class="header-user">
 
-        <label class="description-label">
-          내용
-          <input id="description" type="text"
-                 maxlength="100"
-                 placeholder="예: 점심 식사">
-        </label>
+          <span id="user-name" class="header-label">
+            사용자
+          </span>
 
-        <button type="submit" class="primary-btn">
-          거래 내역 등록
-        </button>
-      </form>
-    </section>
+          <button
+            type="button"
+            id="logout-btn"
+            class="logout-btn"
+          >
+            로그아웃
+          </button>
 
-    <section class="panel">
-      <h3>거래 내역</h3>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>날짜</th>
-              <th>구분</th>
-              <th>카테고리</th>
-              <th>내용</th>
-              <th>금액</th>
-              <th>관리</th>
-            </tr>
-          </thead>
-          <tbody id="transaction-list"></tbody>
-        </table>
+        </div>
       </div>
-      <p id="empty-message" class="empty-message">
-        등록된 거래 내역이 없습니다.
-      </p>
-    </section>
+    </header>
 
-    <!-- 월별 예산 관리 -->
-    <section class="panel budget-panel">
+    <main class="container" id="dashboard" hidden>
+      <section class="welcome">
+        <h2>나의 금융 대시보드</h2>
+        <p>수입과 지출을 기록하고 소비 습관을 관리하세요.</p>
+      </section>
 
-        <h2>월별 예산 관리</h2>
+      <section class="summary">
+        <div class="card">
+          <p>이번 달 수입</p>
+          <h2 id="income-total">0원</h2>
+        </div>
+        <div class="card">
+          <p>이번 달 지출</p>
+          <h2 id="expense-total">0원</h2>
+        </div>
+        <div class="card">
+          <p>이번 달 잔액</p>
+          <h2 id="balance-total">0원</h2>
+        </div>
+      </section>
 
-        <p id="budget-month" class="budget-month"></p>
+      <section class="panel">
+        <h3>거래 내역 등록</h3>
 
-        <form id="budget-form" class="budget-form">
+        <form id="transaction-form">
+          <div class="form-grid">
+            <label>
+              구분
+              <select id="type" required>
+                <option value="expense">지출</option>
+                <option value="income">수입</option>
+              </select>
+            </label>
 
-            <div class="budget-input-group">
+            <label>
+              카테고리
+              <select id="category" required></select>
+            </label>
 
-                <label for="budget-amount">
-                    이번 달 예산 설정
-                </label>
+            <label>
+              금액
+              <input id="amount" type="number"
+                    min="1" step="1"
+                    placeholder="금액 입력" required>
+            </label>
 
-                <input
-                    type="number"
-                    id="budget-amount"
-                    placeholder="예산 금액을 입력하세요"
-                    min="1"
-                    step="1"
-                    required
-                >
+            <label>
+              날짜
+              <input id="date" type="date" required>
+            </label>
+          </div>
 
-            </div>
+          <label class="description-label">
+            내용
+            <input id="description" type="text"
+                  maxlength="100"
+                  placeholder="예: 점심 식사">
+          </label>
 
-            <button type="submit" class="primary-btn">
-                예산 저장
-            </button>
-
+          <button type="submit" class="primary-btn">
+            거래 내역 등록
+          </button>
         </form>
+      </section>
 
-        <div class="budget-summary">
-
-            <div class="budget-card">
-                <span>이번 달 예산</span>
-                <strong id="budget-total">0원</strong>
-            </div>
-
-            <div class="budget-card">
-                <span>이번 달 지출</span>
-                <strong id="budget-expense">0원</strong>
-            </div>
-
-            <div class="budget-card">
-                <span>남은 예산</span>
-                <strong id="budget-remaining">0원</strong>
-            </div>
-
-            <div class="budget-card">
-                <span>예산 사용률</span>
-                <strong id="budget-rate">0%</strong>
-            </div>
-
+      <section class="panel">
+        <h3>거래 내역</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>날짜</th>
+                <th>구분</th>
+                <th>카테고리</th>
+                <th>내용</th>
+                <th>금액</th>
+                <th>관리</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-list"></tbody>
+          </table>
         </div>
-
-        <div class="budget-progress">
-
-            <div
-                id="budget-progress-bar"
-                class="budget-progress-bar"
-                role="progressbar"
-                aria-label="예산 사용률"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="0"
-            ></div>
-
-        </div>
-
-        <p id="budget-message" class="budget-message">
-            이번 달 예산을 설정해 주세요.
+        <p id="empty-message" class="empty-message">
+          등록된 거래 내역이 없습니다.
         </p>
+      </section>
 
-    </section>
+      <!-- 월별 예산 관리 -->
+      <section class="panel budget-panel">
 
-    <section class="panel analysis-panel">
-        <h2>소비 패턴 분석</h2>
+          <h2>월별 예산 관리</h2>
 
-        <div class="analysis-grid">
+          <p id="budget-month" class="budget-month"></p>
 
-            <div class="analysis-card">
-                <h3>카테고리별 지출 비율</h3>
+          <form id="budget-form" class="budget-form">
 
-                <div class="chart-container">
-                    <canvas id="category-chart"></canvas>
-                </div>
-            </div>
+              <div class="budget-input-group">
 
-            <div class="analysis-card">
-                <h3>월별 지출 비교</h3>
+                  <label for="budget-amount">
+                      이번 달 예산 설정
+                  </label>
 
-                <div class="comparison">
-                    <p>지난달 지출</p>
-                    <strong id="last-month-expense">0원</strong>
+                  <input
+                      type="number"
+                      id="budget-amount"
+                      placeholder="예산 금액을 입력하세요"
+                      min="1"
+                      step="1"
+                      required
+                  >
 
-                    <p>이번 달 지출</p>
-                    <strong id="this-month-expense">0원</strong>
+              </div>
 
-                    <p>지출 변화</p>
-                    <strong id="expense-change" class="change-text">
-                        0원
-                    </strong>
-                </div>
-            </div>
+              <button type="submit" class="primary-btn">
+                  예산 저장
+              </button>
 
-        </div>
+          </form>
 
-        <div class="report-panel">
-            <h3>자동 소비 분석 리포트</h3>
+          <div class="budget-summary">
 
-            <p id="analysis-report">
-                거래 데이터를 분석하고 있습니다.
-            </p>
-        </div>
-    </section>
-  </main>
+              <div class="budget-card">
+                  <span>이번 달 예산</span>
+                  <strong id="budget-total">0원</strong>
+              </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-  <script src="app.js"></script>
-</body>
+              <div class="budget-card">
+                  <span>이번 달 지출</span>
+                  <strong id="budget-expense">0원</strong>
+              </div>
+
+              <div class="budget-card">
+                  <span>남은 예산</span>
+                  <strong id="budget-remaining">0원</strong>
+              </div>
+
+              <div class="budget-card">
+                  <span>예산 사용률</span>
+                  <strong id="budget-rate">0%</strong>
+              </div>
+
+          </div>
+
+          <div class="budget-progress">
+
+              <div
+                  id="budget-progress-bar"
+                  class="budget-progress-bar"
+                  role="progressbar"
+                  aria-label="예산 사용률"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+              ></div>
+
+          </div>
+
+          <p id="budget-message" class="budget-message">
+              이번 달 예산을 설정해 주세요.
+          </p>
+
+      </section>
+
+      <section class="panel analysis-panel">
+          <h2>소비 패턴 분석</h2>
+
+          <div class="analysis-grid">
+
+              <div class="analysis-card">
+                  <h3>카테고리별 지출 비율</h3>
+
+                  <div class="chart-container">
+                      <canvas id="category-chart"></canvas>
+                  </div>
+              </div>
+
+              <div class="analysis-card">
+                  <h3>월별 지출 비교</h3>
+
+                  <div class="comparison">
+                      <p>지난달 지출</p>
+                      <strong id="last-month-expense">0원</strong>
+
+                      <p>이번 달 지출</p>
+                      <strong id="this-month-expense">0원</strong>
+
+                      <p>지출 변화</p>
+                      <strong id="expense-change" class="change-text">
+                          0원
+                      </strong>
+                  </div>
+              </div>
+
+          </div>
+
+          <div class="report-panel">
+              <h3>자동 소비 분석 리포트</h3>
+
+              <p id="analysis-report">
+                  거래 데이터를 분석하고 있습니다.
+              </p>
+          </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>
