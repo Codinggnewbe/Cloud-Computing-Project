@@ -301,6 +301,12 @@ joinGroupForm.addEventListener(
 
 async function loadGroupDetail(groupId) {
 
+  groupFinance.close();
+
+  groupDetail.hidden = true;
+
+  selectedInviteCode = "";
+
   selectedGroupId = groupId;
 
   try {
@@ -356,8 +362,14 @@ async function loadGroupDetail(groupId) {
 
     groupDetail.hidden = false;
 
+    await groupFinance.open(groupId);
+
+    if (selectedGroupId !== groupId) {
+    return;
+    }
+
     groupDetail.scrollIntoView({
-      behavior: "smooth"
+    behavior: "smooth"
     });
 
   } catch (error) {
@@ -445,6 +457,8 @@ document.getElementById(
   "close-detail-btn"
 ).addEventListener("click", () => {
 
+  groupFinance.close();
+
   groupDetail.hidden = true;
 
   selectedGroupId = null;
@@ -502,6 +516,8 @@ async function initializeApp() {
 window.addEventListener("pageshow", (event) => {
 
   if (event.persisted) {
+
+    groupFinance.close();
 
     document.getElementById(
       "dashboard"

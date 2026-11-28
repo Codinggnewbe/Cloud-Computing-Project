@@ -243,6 +243,263 @@
 
       <div id="member-list"></div>
 
+      <!-- =========================
+            공동 자금 관리
+        ========================= -->
+
+        <div id="group-finance" hidden>
+
+        <hr class="finance-divider">
+
+        <h2>공동 자금 현황</h2>
+
+        <div class="finance-summary">
+
+            <div class="finance-card">
+            <span>총 납입액</span>
+            <strong id="finance-contribution"
+                    class="finance-positive">
+                0원
+            </strong>
+            </div>
+
+            <div class="finance-card">
+            <span>총 지출액</span>
+            <strong id="finance-expense"
+                    class="finance-negative">
+                0원
+            </strong>
+            </div>
+
+            <div class="finance-card">
+            <span>공동 잔액</span>
+            <strong id="finance-balance">
+                0원
+            </strong>
+            </div>
+
+        </div>
+
+        <!-- 목표 모금액 -->
+
+        <div class="finance-progress">
+
+            <div class="finance-progress-header">
+
+            <strong>목표 모금 달성률</strong>
+
+            <span id="finance-progress-rate">
+                0%
+            </span>
+
+            </div>
+
+            <div class="finance-progress-track">
+
+            <div id="finance-progress-bar"></div>
+
+            </div>
+
+            <p id="finance-progress-text"></p>
+
+        </div>
+
+        <!-- 공동 거래 등록 -->
+
+        <hr class="finance-divider">
+
+        <h2>공동 거래 등록</h2>
+
+        <form id="group-transaction-form">
+
+            <div class="finance-form-grid">
+
+            <label>
+                거래 유형
+
+                <select id="group-type" required>
+
+                <option value="contribution">
+                    납입
+                </option>
+
+                <option value="expense">
+                    지출
+                </option>
+
+                </select>
+            </label>
+
+            <label>
+                카테고리
+
+                <select id="group-category" required>
+                <option value="납입">납입</option>
+                </select>
+            </label>
+
+            <label>
+                금액
+
+                <input
+                type="number"
+                id="group-amount"
+                min="1"
+                max="1000000000"
+                step="1"
+                placeholder="금액 입력"
+                required
+                >
+            </label>
+
+            <label>
+                날짜
+
+                <input
+                type="date"
+                id="group-date"
+                required
+                >
+            </label>
+
+            </div>
+
+            <label>
+            거래 설명
+
+            <input
+                type="text"
+                id="group-transaction-description"
+                placeholder="예: 여행 경비 납입"
+                maxlength="100"
+            >
+            </label>
+
+            <button type="submit" class="primary-btn">
+            공동 거래 등록
+            </button>
+
+        </form>
+
+        <p id="finance-message" role="status"></p>
+
+        <!-- 구성원별 납입 현황 -->
+
+        <hr class="finance-divider">
+
+        <h2>구성원별 납입 현황</h2>
+
+        <div id="finance-member-list"></div>
+
+        <!-- 공동 거래 내역 -->
+
+        <hr class="finance-divider">
+
+        <h2>공동 거래 내역</h2>
+
+        <div class="finance-table-wrapper">
+
+            <table class="finance-table">
+
+            <thead>
+                <tr>
+                <th>날짜</th>
+                <th>등록자</th>
+                <th>유형</th>
+                <th>카테고리</th>
+                <th>설명</th>
+                <th>금액</th>
+                <th>관리</th>
+                </tr>
+            </thead>
+
+            <tbody id="group-transaction-list"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="finance-empty" class="empty-message">
+            등록된 공동 거래가 없습니다.
+        </p>
+
+        <!-- 공동 소비 분석 -->
+
+        <hr class="finance-divider">
+
+        <h2>공동 소비 분석</h2>
+
+        <div class="finance-chart-container">
+
+            <canvas id="group-expense-chart"></canvas>
+
+        </div>
+
+        <div id="finance-analysis"
+            class="finance-analysis"></div>
+
+        <!-- 자동 정산 -->
+
+        <hr class="finance-divider">
+
+        <h2>자동 정산</h2>
+
+        <p class="group-description">
+            현재 그룹 구성원이 공동 지출을
+            동일하게 부담하는 방식으로 계산합니다.
+        </p>
+
+        <div class="finance-summary">
+
+            <div class="finance-card">
+            <span>기본 1인당 부담액</span>
+            <strong id="settlement-share">
+                0원
+            </strong>
+            </div>
+
+            <div class="finance-card">
+            <span>총 반환 예정액</span>
+            <strong id="settlement-refund"
+                    class="finance-positive">
+                0원
+            </strong>
+            </div>
+
+            <div class="finance-card">
+            <span>총 추가 납입액</span>
+            <strong id="settlement-additional"
+                    class="finance-negative">
+                0원
+            </strong>
+            </div>
+
+        </div>
+
+        <div class="finance-table-wrapper">
+
+            <table class="finance-table">
+
+            <thead>
+                <tr>
+                <th>구성원</th>
+                <th>납입액</th>
+                <th>부담액</th>
+                <th>정산 결과</th>
+                </tr>
+            </thead>
+
+            <tbody id="settlement-list"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="settlement-message"
+            class="finance-analysis"></p>
+
+        </div>
+
       <p class="group-notice">
         공동 가계부는 실제 송금이나 결제가 아닌
         자금 기록 및 관리 서비스입니다.
@@ -252,8 +509,10 @@
 
   </main>
 
-  <script src="api.js"></script>
-  <script src="groups.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<script src="api.js"></script>
+<script src="groupFinance.js"></script>
+<script src="groups.js"></script>
 
 </body>
 

@@ -14,6 +14,7 @@ const {
 
 const authenticateToken = require("./middleware/auth");
 const groupRoutes = require("./routes/groups");
+const groupFinanceRoutes = require("./routes/groupTransactions");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -478,6 +479,7 @@ app.put(
 // =========================
 
 app.use("/api/groups", groupRoutes);
+app.use("/api/group-finance", groupFinanceRoutes);
 
 // =========================
 // 서버 오류 처리

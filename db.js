@@ -135,6 +135,42 @@ async function initializeDatabase() {
       ON transactions(user_id, date)
     `);
 
+
+    // =========================
+    // 공동 가계부 거래 테이블
+    // =========================
+
+    await run(`
+      CREATE TABLE IF NOT EXISTS group_transactions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        group_id INTEGER NOT NULL,
+        user_id INTEGER NOT NULL,
+
+        type TEXT NOT NULL
+          CHECK(type IN ('contribution', 'expense')),
+
+        category TEXT NOT NULL,
+
+        amount INTEGER NOT NULL
+          CHECK(amount > 0),
+
+        description TEXT DEFAULT '',
+        date TEXT NOT NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+        FOREIGN KEY(group_id)
+          REFERENCES groups(id) ON DELETE CASCADE,
+
+        FOREIGN KEY(user_id)
+          REFERENCES users(id)
+      )
+    `);
+
+    await run(`
+      CREATE INDEX IF NOT EXISTS idx_group_transactions_group
+      ON group_transactions(group_id)
+    `);
+
     await run("COMMIT");
 
     // =========================
@@ -191,6 +227,7 @@ async function initializeDatabase() {
     console.log("예산 테이블 준비 완료");
     console.log("공동 가계부 테이블 준비 완료");
     console.log("그룹 구성원 테이블 준비 완료");
+    console.log("공동 거래 테이블 준비 완료");
   } catch (error) {
     await run("ROLLBACK");
     throw error;

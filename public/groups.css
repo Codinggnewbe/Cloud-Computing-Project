@@ -215,3 +215,227 @@ button:disabled {
   }
 
 }
+
+/* =========================
+   공동 자금 관리
+========================= */
+
+.finance-divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 35px 0;
+}
+
+.finance-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.finance-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  min-width: 0;
+}
+
+.finance-card span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.finance-card strong {
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.finance-positive {
+  color: #16a34a;
+}
+
+.finance-negative {
+  color: #dc2626;
+}
+
+/* 목표 모금 진행률 */
+
+.finance-progress {
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.finance-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.finance-progress-track {
+  width: 100%;
+  height: 13px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#finance-progress-bar {
+  width: 0;
+  height: 100%;
+  border-radius: 20px;
+  background: #2563eb;
+  transition: width 0.3s;
+}
+
+#finance-progress-text {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+/* 공동 거래 입력 */
+
+#group-transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.finance-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+#finance-message {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 구성원별 납입 현황 */
+
+.finance-member {
+  padding: 18px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.finance-member-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.finance-member-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.finance-member-bar {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 10px;
+}
+
+.finance-member-caption {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* 공동 거래 테이블 */
+
+.finance-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.finance-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+}
+
+.finance-table th {
+  padding: 13px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 13px;
+  text-align: left;
+}
+
+.finance-table td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.finance-delete-btn {
+  padding: 6px 10px;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.finance-delete-btn:hover {
+  background: #fee2e2;
+}
+
+/* 공동 소비 분석 */
+
+.finance-chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  height: 300px;
+  margin: 25px auto;
+}
+
+.finance-analysis {
+  padding: 18px;
+  margin-top: 20px;
+  background: #eff6ff;
+  border-radius: 10px;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* 모바일 화면 */
+
+@media (max-width: 768px) {
+
+  .finance-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-card strong {
+    font-size: 22px;
+  }
+
+  .finance-chart-container {
+    height: 250px;
+  }
+
+}
