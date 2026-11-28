@@ -137,15 +137,6 @@ router.post(
       date
     } = req.body || {};
 
-    console.log("전달받은 데이터:", req.body);
-    console.log("거래 유형:", type);
-    console.log("금액:", amount);
-    console.log("금액 자료형:", typeof amount);
-    console.log("정수 여부:", Number.isSafeInteger(amount));
-    console.log("날짜:", date);
-    console.log("날짜 유효성:", isValidDate(date));
-    console.log("설명 자료형:", typeof description);
-
     if (
       !["contribution", "expense"].includes(type) ||
       !Number.isSafeInteger(amount) ||
