@@ -1,7 +1,4 @@
-/* =========================
-   공동 가계부
-========================= */
-
+/* 공동 가계부 */
 .group-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -437,5 +434,4 @@ button:disabled {
   .finance-chart-container {
     height: 250px;
   }
-
 }

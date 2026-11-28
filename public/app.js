@@ -1,3 +1,4 @@
+// 개인 가계부 기능
 const form = document.getElementById("transaction-form");
 const typeInput = document.getElementById("type");
 const categoryInput = document.getElementById("category");
@@ -8,28 +9,21 @@ const transactionList = document.getElementById("transaction-list");
 const emptyMessage = document.getElementById("empty-message");
 
 const categories = {
-  expense: ["식비", "교통", "쇼핑", "주거", "문화", "기타"],
+  expense: ["식비", "교통", "쇼핑", "주거", "문화","취미", "의료", "기타"],
   income: ["급여", "용돈", "부수입", "기타"]
 };
 
 let categoryChart = null;
 
 // 월별 예산 관리 변수
-
-const budgetForm =
-  document.getElementById("budget-form");
-
-const budgetAmountInput =
-  document.getElementById("budget-amount");
+const budgetForm = document.getElementById("budget-form");
+const budgetAmountInput = document.getElementById("budget-amount");
 
 let monthlyBudget = 0;
 let currentMonthlyExpense = 0;
 let budgetLoaded = false;
 
-// =========================
 // 카테고리 설정
-// =========================
-
 function updateCategories() {
   categoryInput.replaceChildren();
 
@@ -41,10 +35,7 @@ function updateCategories() {
   });
 }
 
-// =========================
 // 금액 및 날짜 형식
-// =========================
-
 function formatMoney(amount) {
   return Number(amount).toLocaleString("ko-KR") + "원";
 }
@@ -58,10 +49,7 @@ function getLocalDate() {
   return `${year}-${month}-${day}`;
 }
 
-// =========================
 // 거래 내역 조회
-// =========================
-
 async function loadTransactions() {
   try {
     const response = await apiFetch("/api/transactions");
@@ -74,8 +62,7 @@ async function loadTransactions() {
 
     transactionList.replaceChildren();
 
-    emptyMessage.style.display =
-      transactions.length === 0 ? "block" : "none";
+    emptyMessage.style.display = transactions.length === 0 ? "block" : "none";
 
     const currentMonth = getLocalDate().slice(0, 7);
 
@@ -127,14 +114,9 @@ async function loadTransactions() {
       transactionList.appendChild(tr);
     });
 
-    document.getElementById("income-total").textContent =
-      formatMoney(income);
-
-    document.getElementById("expense-total").textContent =
-      formatMoney(expense);
-
-    document.getElementById("balance-total").textContent =
-      formatMoney(income - expense);
+    document.getElementById("income-total").textContent = formatMoney(income);
+    document.getElementById("expense-total").textContent = formatMoney(expense);
+    document.getElementById("balance-total").textContent = formatMoney(income - expense);
 
     // 월별 예산 관리 갱신
     currentMonthlyExpense = expense;
@@ -149,10 +131,7 @@ async function loadTransactions() {
   }
 }
 
-// =========================
 // 거래 내역 등록
-// =========================
-
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -191,10 +170,7 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-// =========================
 // 거래 내역 삭제
-// =========================
-
 async function deleteTransaction(id) {
   if (!confirm("이 거래 내역을 삭제할까요?")) {
     return;
@@ -217,10 +193,7 @@ async function deleteTransaction(id) {
   }
 }
 
-// =========================
 // 소비 패턴 분석
-// =========================
-
 function analyzeTransactions(transactions) {
   const now = new Date();
 
@@ -280,9 +253,7 @@ function analyzeTransactions(transactions) {
 
   // 지출 증감 계산
   const difference = currentExpense - previousExpense;
-
-  const changeElement =
-    document.getElementById("expense-change");
+  const changeElement = document.getElementById("expense-change");
 
   let changeText = "";
 
@@ -291,11 +262,8 @@ function analyzeTransactions(transactions) {
     changeElement.style.color = "#64748b";
 
   } else if (previousExpense === 0) {
-    changeText =
-      `+${formatMoney(difference)} (비교 데이터 없음)`;
-
+    changeText = `+${formatMoney(difference)} (비교 데이터 없음)`;
     changeElement.style.color = "#dc2626";
-
   } else {
     const changeRate =
       (difference / previousExpense) * 100;
@@ -306,12 +274,10 @@ function analyzeTransactions(transactions) {
         `(+${changeRate.toFixed(1)}%)`;
 
       changeElement.style.color = "#dc2626";
-
     } else {
       changeText =
         `-${formatMoney(Math.abs(difference))} ` +
         `(${changeRate.toFixed(1)}%)`;
-
       changeElement.style.color = "#16a34a";
     }
   }
@@ -329,10 +295,7 @@ function analyzeTransactions(transactions) {
   );
 }
 
-// =========================
 // 카테고리별 소비 그래프
-// =========================
-
 function renderCategoryChart(categoryTotals) {
   const canvas =
     document.getElementById("category-chart");
@@ -350,10 +313,8 @@ function renderCategoryChart(categoryTotals) {
 
   categoryChart = new Chart(canvas, {
     type: "doughnut",
-
     data: {
       labels: hasData ? labels : ["지출 내역 없음"],
-
       datasets: [{
         data: hasData ? values : [1],
 
@@ -375,7 +336,6 @@ function renderCategoryChart(categoryTotals) {
       responsive: true,
       maintainAspectRatio: false,
       cutout: "65%",
-
       plugins: {
         legend: {
           position: "bottom"
@@ -383,7 +343,6 @@ function renderCategoryChart(categoryTotals) {
 
         tooltip: {
           enabled: hasData,
-
           callbacks: {
             label: function(context) {
               const total = values.reduce(
@@ -408,10 +367,7 @@ function renderCategoryChart(categoryTotals) {
   });
 }
 
-// =========================
 // 자동 소비 분석 리포트
-// =========================
-
 function generateReport(
   categoryTotals,
   currentExpense,
@@ -441,10 +397,6 @@ function generateReport(
   const percentage =
     (topAmount / currentExpense) * 100;
 
-  // 10% 절감 시 예상 절약 금액
-  const savingAmount =
-    Math.round(topAmount * 0.1);
-
   let report =
     `이번 달 총 지출은 ${formatMoney(currentExpense)}입니다.\n\n`;
 
@@ -454,17 +406,10 @@ function generateReport(
     `전체 지출의 ${percentage.toFixed(1)}%를 ` +
     `차지하고 있습니다.\n\n`;
 
-  report +=
-    `${topCategory} 지출을 10% 줄이면 ` +
-    `약 ${formatMoney(savingAmount)}을 ` +
-    `절약할 수 있습니다.\n\n`;
-
   // 지난달과 이번 달 지출 비교
   if (previousExpense === 0) {
     report +=
-      "지난달 지출 데이터가 없어 " +
-      "증감률을 비교할 수 없습니다.";
-
+      "지난달 지출 데이터가 없어 증감률을 비교할 수 없습니다.";
   } else if (currentExpense > previousExpense) {
     report +=
       `지난달보다 지출이 ` +
@@ -485,10 +430,7 @@ function generateReport(
   reportElement.textContent = report;
 }
 
-// =========================
 // 월별 예산 조회
-// =========================
-
 async function loadBudget() {
   try {
     const currentMonth =
@@ -507,8 +449,7 @@ async function loadBudget() {
     monthlyBudget = Number(budget.amount);
     budgetLoaded = true;
 
-    budgetAmountInput.value =
-      monthlyBudget > 0 ? monthlyBudget : "";
+    budgetAmountInput.value = monthlyBudget > 0 ? monthlyBudget : "";
 
     const [year, month] = currentMonth.split("-");
 
@@ -521,48 +462,32 @@ async function loadBudget() {
 
   } catch (error) {
     console.error(error);
-
     budgetLoaded = false;
-
     updateBudgetUI();
   }
 }
 
-// =========================
 // 예산 화면 갱신
-// =========================
-
 function updateBudgetUI() {
+  const budgetTotal = document.getElementById("budget-total");
 
-  const budgetTotal =
-    document.getElementById("budget-total");
+  const budgetExpense = document.getElementById("budget-expense");
 
-  const budgetExpense =
-    document.getElementById("budget-expense");
+  const budgetRemaining = document.getElementById("budget-remaining");
 
-  const budgetRemaining =
-    document.getElementById("budget-remaining");
+  const budgetRate = document.getElementById("budget-rate");
 
-  const budgetRate =
-    document.getElementById("budget-rate");
+  const progressBar = document.getElementById("budget-progress-bar");
 
-  const progressBar =
-    document.getElementById("budget-progress-bar");
+  const message = document.getElementById("budget-message");
 
-  const message =
-    document.getElementById("budget-message");
-
-  budgetExpense.textContent =
-    formatMoney(currentMonthlyExpense);
+  budgetExpense.textContent = formatMoney(currentMonthlyExpense);
 
   // 예산 조회가 완료되지 않은 경우
-
   if (!budgetLoaded) {
-
     budgetTotal.textContent = "-";
     budgetRemaining.textContent = "-";
     budgetRate.textContent = "-";
-
     progressBar.style.width = "0%";
 
     progressBar.setAttribute(
@@ -581,45 +506,32 @@ function updateBudgetUI() {
     formatMoney(monthlyBudget);
 
   // 예산이 설정되지 않은 경우
-
   if (monthlyBudget === 0) {
-
     budgetRemaining.textContent = "-";
     budgetRemaining.style.color = "#64748b";
-
     budgetRate.textContent = "미설정";
     budgetRate.style.color = "#64748b";
-
     progressBar.style.width = "0%";
 
     progressBar.setAttribute(
       "aria-valuenow", "0"
     );
 
-    message.textContent =
-      "이번 달 예산을 설정해 주세요.";
-
+    message.textContent = "이번 달 예산을 설정해 주세요.";
     message.style.color = "#64748b";
-
     return;
   }
 
   // 남은 예산 및 사용률 계산
+  const remaining = monthlyBudget - currentMonthlyExpense;
 
-  const remaining =
-    monthlyBudget - currentMonthlyExpense;
+  const usageRate = (currentMonthlyExpense / monthlyBudget) * 100;
 
-  const usageRate =
-    (currentMonthlyExpense / monthlyBudget) * 100;
+  budgetRemaining.textContent = formatMoney(remaining);
 
-  budgetRemaining.textContent =
-    formatMoney(remaining);
+  budgetRate.textContent = `${usageRate.toFixed(1)}%`;
 
-  budgetRate.textContent =
-    `${usageRate.toFixed(1)}%`;
-
-  progressBar.style.width =
-    `${Math.min(usageRate, 100)}%`;
+  progressBar.style.width = `${Math.min(usageRate, 100)}%`;
 
   progressBar.setAttribute(
     "aria-valuenow",
@@ -627,12 +539,10 @@ function updateBudgetUI() {
   );
 
   // 예산 상태에 따른 경고 표시
-
   let statusColor;
   let statusMessage;
 
   if (usageRate > 100) {
-
     statusColor = "#dc2626";
 
     statusMessage =
@@ -641,79 +551,57 @@ function updateBudgetUI() {
       `초과했습니다.`;
 
   } else if (usageRate === 100) {
-
     statusColor = "#dc2626";
-
-    statusMessage =
-      "설정한 예산을 모두 사용했습니다.";
+    statusMessage = "설정한 예산을 모두 사용했습니다.";
 
   } else if (usageRate >= 80) {
-
     statusColor = "#f59e0b";
-
-    statusMessage =
-      "예산의 80% 이상을 사용했습니다. " +
-      "지출에 주의하세요.";
+    statusMessage = "예산의 80% 이상을 사용했습니다. 지출에 주의하세요.";
 
   } else {
-
     statusColor = "#16a34a";
-
-    statusMessage =
-      "아직 예산에 여유가 있습니다.";
+    statusMessage = "아직 예산에 여유가 있습니다.";
 
   }
 
   budgetRemaining.style.color = statusColor;
   budgetRate.style.color = statusColor;
 
-  progressBar.style.backgroundColor =
-    statusColor;
+  progressBar.style.backgroundColor = statusColor;
 
   message.textContent = statusMessage;
   message.style.color = statusColor;
 }
 
-// =========================
 // 월별 예산 저장
-// =========================
-
 budgetForm.addEventListener(
   "submit",
   async (event) => {
-
     event.preventDefault();
 
     const amount =
       Number(budgetAmountInput.value);
 
     if (!Number.isSafeInteger(amount) || amount <= 0) {
-
       alert("올바른 예산 금액을 입력해 주세요.");
-
       return;
     }
 
-    const currentMonth =
-      getLocalDate().slice(0, 7);
+    const currentMonth = getLocalDate().slice(0, 7);
 
     try {
-
       const response = await apiFetch(
         `/api/budgets/${currentMonth}`,
         {
           method: "PUT",
-
           headers: {
             "Content-Type": "application/json"
           },
-
           body: JSON.stringify({
             amount: amount
           })
         }
       );
-
       if (!response.ok) {
         throw new Error("예산 저장 실패");
       }
@@ -728,21 +616,15 @@ budgetForm.addEventListener(
       updateBudgetUI();
 
       alert("이번 달 예산이 저장되었습니다.");
-
     } catch (error) {
-
       console.error(error);
-
       alert("예산 저장에 실패했습니다.");
 
     }
   }
 );
 
-// =========================
 // 초기 실행
-// =========================
-
 typeInput.addEventListener(
   "change",
   updateCategories
@@ -753,49 +635,36 @@ dateInput.value = getLocalDate();
 updateCategories();
 
 // 로그아웃 버튼
-const logoutButton =
-  document.getElementById("logout-btn");
+const logoutButton = document.getElementById("logout-btn");
 
 logoutButton.addEventListener("click", () => {
-
   if (confirm("로그아웃하시겠습니까?")) {
     logout();
   }
-
 });
 
 // 사용자 인증 및 대시보드 초기화
 async function initializeApp() {
-
   if (!getToken()) {
     logout();
     return;
   }
 
   try {
-
     const user = await getCurrentUser();
 
-    document.getElementById(
-      "user-name"
-    ).textContent = `${user.name}님`;
-
-    document.getElementById(
-      "dashboard"
-    ).hidden = false;
+    document.getElementById("user-name").textContent = `${user.name}님`;
+    document.getElementById("dashboard").hidden = false;
 
     await loadBudget();
     await loadTransactions();
-
   } catch (error) {
-
     console.error(error);
 
     if (getToken()) {
       alert("사용자 정보를 불러오지 못했습니다.");
       logout();
     }
-
   }
 }
 

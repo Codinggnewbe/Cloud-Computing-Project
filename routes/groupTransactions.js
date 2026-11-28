@@ -1,10 +1,6 @@
 const express = require("express");
-
 const { run, all, get } = require("../db");
-
-const authenticateToken =
-  require("../middleware/auth");
-
+const authenticateToken = require("../middleware/auth");
 const router = express.Router();
 
 router.use(authenticateToken);
@@ -26,12 +22,8 @@ const expenseCategories = [
   "기타"
 ];
 
-// =========================
 // 날짜 유효성 확인
-// =========================
-
 function isValidDate(date) {
-
   if (
     typeof date !== "string" ||
     !/^\d{4}-\d{2}-\d{2}$/.test(date)
@@ -49,14 +41,10 @@ function isValidDate(date) {
   );
 }
 
-// =========================
 // 그룹 접근 권한 확인
-// =========================
-
 router.use(
   "/:groupId",
   asyncHandler(async (req, res, next) => {
-
     const groupId = Number(req.params.groupId);
 
     if (
@@ -92,43 +80,29 @@ router.use(
   })
 );
 
-// =========================
 // 공동 거래 내역 조회
-// =========================
-
 router.get(
   "/:groupId/transactions",
   asyncHandler(async (req, res) => {
-
     const transactions = await all(
       `SELECT
          gt.*,
          u.name AS user_name
-
        FROM group_transactions gt
-
        JOIN users u
          ON gt.user_id = u.id
-
        WHERE gt.group_id = ?
-
        ORDER BY gt.date DESC, gt.id DESC`,
-
       [req.groupId]
     );
-
     res.json(transactions);
   })
 );
 
-// =========================
 // 공동 거래 등록
-// =========================
-
 router.post(
   "/:groupId/transactions",
   asyncHandler(async (req, res) => {
-
     const {
       type,
       category,
@@ -154,9 +128,7 @@ router.post(
     let finalCategory;
 
     if (type === "contribution") {
-
       finalCategory = "납입";
-
     } else {
 
       if (!expenseCategories.includes(category)) {
@@ -164,7 +136,6 @@ router.post(
           message: "올바른 지출 카테고리를 선택해주세요."
         });
       }
-
       finalCategory = category;
     }
 
@@ -180,7 +151,6 @@ router.post(
          date
        )
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-
       [
         req.groupId,
         req.user.userId,
@@ -199,14 +169,10 @@ router.post(
   })
 );
 
-// =========================
 // 공동 거래 삭제
-// =========================
-
 router.delete(
   "/:groupId/transactions/:id",
   asyncHandler(async (req, res) => {
-
     const transactionId = Number(req.params.id);
 
     if (
@@ -247,19 +213,14 @@ router.delete(
   })
 );
 
-// =========================
 // 공동 자금 요약 및 정산
-// =========================
-
 router.get(
   "/:groupId/summary",
   asyncHandler(async (req, res) => {
-
     const group = await get(
       `SELECT id, name, target_amount
        FROM groups
        WHERE id = ?`,
-
       [req.groupId]
     );
 
@@ -274,16 +235,11 @@ router.get(
          u.id,
          u.name,
          gm.role
-
        FROM group_members gm
-
        JOIN users u
          ON gm.user_id = u.id
-
        WHERE gm.group_id = ?
-
        ORDER BY u.id ASC`,
-
       [req.groupId]
     );
 
@@ -291,7 +247,6 @@ router.get(
       `SELECT user_id, type, category, amount
        FROM group_transactions
        WHERE group_id = ?`,
-
       [req.groupId]
     );
 
@@ -302,9 +257,7 @@ router.get(
     const categoryMap = new Map();
 
     transactions.forEach(transaction => {
-
       if (transaction.type === "contribution") {
-
         totalContribution += transaction.amount;
 
         contributionMap.set(
@@ -313,9 +266,7 @@ router.get(
             transaction.user_id
           ) || 0) + transaction.amount
         );
-
       } else {
-
         totalExpense += transaction.amount;
 
         categoryMap.set(
@@ -327,8 +278,7 @@ router.get(
       }
     });
 
-    const balance =
-      totalContribution - totalExpense;
+    const balance = totalContribution - totalExpense;
 
     const memberCount = members.length;
 
@@ -340,21 +290,14 @@ router.get(
       ? totalExpense % memberCount
       : 0;
 
-    // =========================
     // 구성원별 정산 계산
-    // =========================
-
     const settlements = members.map(
       (member, index) => {
+        const contribution = contributionMap.get(member.id) || 0;
 
-        const contribution =
-          contributionMap.get(member.id) || 0;
+        const share = baseShare + (index < remainder ? 1 : 0);
 
-        const share =
-          baseShare + (index < remainder ? 1 : 0);
-
-        const settlement =
-          contribution - share;
+        const settlement = contribution - share;
 
         return {
           userId: member.id,

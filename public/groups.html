@@ -1,194 +1,147 @@
+<!-- 공동 가계부 화면 -->
 <!DOCTYPE html>
 <html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<head>
-  <meta charset="UTF-8">
+    <title>EMM | 공동 가계부</title>
 
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="groups.css">
+  </head>
 
-  <title>EMM | 공동 가계부</title>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div>
+          <h1>EMM</h1>
+          <p>Efficient Money Management</p>
+        </div>
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="groups.css">
-</head>
+        <div class="header-user">
+          <span id="user-name" class="header-label">
+            사용자
+          </span>
 
-<body>
-
-  <header class="header">
-
-    <div class="header-inner">
-
-      <div>
-        <h1>EMM</h1>
-        <p>Efficient Money Management</p>
-      </div>
-
-      <div class="header-user">
-
-        <span id="user-name" class="header-label">
-          사용자
-        </span>
-
-        <button
-          type="button"
-          id="logout-btn"
-          class="logout-btn"
-        >
-          로그아웃
-        </button>
-
-      </div>
-
-    </div>
-
-  </header>
-
-  <main class="container" id="dashboard" hidden>
-
-    <!-- 메뉴 -->
-
-    <nav class="main-nav">
-
-      <a href="index.html">
-        개인 가계부
-      </a>
-
-      <a href="groups.html" class="active">
-        공동 가계부
-      </a>
-
-    </nav>
-
-    <!-- 소개 -->
-
-    <section class="welcome">
-
-      <h2>공동 가계부</h2>
-
-      <p>
-        친구들과 여행, 모임, 회비 등의
-        공동 자금을 관리하세요.
-      </p>
-
-    </section>
-
-    <!-- 그룹 생성 및 참여 -->
-
-    <div class="group-actions">
-
-      <section class="panel">
-
-        <h3>새로운 공동 가계부 만들기</h3>
-
-        <form id="create-group-form">
-
-          <label>
-            그룹 이름
-
-            <input
-              type="text"
-              id="group-name"
-              placeholder="예: 제주도 여행"
-              minlength="2"
-              maxlength="50"
-              required
-            >
-          </label>
-
-          <label>
-            그룹 설명
-
-            <textarea
-              id="group-description"
-              placeholder="그룹의 목적을 입력하세요."
-              maxlength="200"
-              rows="3"
-            ></textarea>
-
-          </label>
-
-          <label>
-            목표 모금액
-
-            <input
-              type="number"
-              id="target-amount"
-              min="0"
-              step="1"
-              value="0"
-              required
-            >
-          </label>
-
-          <button type="submit" class="primary-btn">
-            공동 가계부 생성
+          <button
+            type="button"
+            id="logout-btn"
+            class="logout-btn"
+          >
+            로그아웃
           </button>
+        </div>
+      </div>
+    </header>
 
-        </form>
+    <main class="container" id="dashboard" hidden>
+      <nav class="main-nav">
+        <a href="index.html">
+          개인 가계부
+        </a>
+        <a href="groups.html" class="active">
+          공동 가계부
+        </a>
+      </nav>
 
+      <section class="welcome">
+        <h2>공동 가계부</h2>
+        <p>
+          친구들과 여행, 모임, 회비 등의
+          공동 자금을 관리하세요.
+        </p>
       </section>
 
+      <!-- 그룹 생성 및 참여 -->
+      <div class="group-actions">
+        <section class="panel">
+          <h3>새로운 공동 가계부 만들기</h3>
+          <form id="create-group-form">
+            <label>
+              그룹 이름
+              <input
+                type="text"
+                id="group-name"
+                placeholder="ex) 제주도 여행"
+                minlength="2"
+                maxlength="50"
+                required
+              >
+            </label>
+
+            <label>
+              그룹 설명
+              <textarea
+                id="group-description"
+                placeholder="ex) 2026년 12월 제주도 여행 경비 공동 관리"
+                maxlength="200"
+                rows="3"
+              ></textarea>
+            </label>
+
+            <label>
+              목표 모금액
+              <input
+                type="number"
+                id="target-amount"
+                min="0"
+                step="1"
+                value="0"
+                required
+              >
+            </label>
+
+            <button type="submit" class="primary-btn">
+              공동 가계부 생성
+            </button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h3>공동 가계부 참여하기</h3>
+          <p class="group-description">
+            친구에게 받은 초대 코드를 입력하세요.
+          </p>
+
+          <form id="join-group-form">
+            <label>
+              초대 코드
+              <input
+                type="text"
+                id="invite-code"
+                placeholder="6자리 초대 코드"
+                minlength="6"
+                maxlength="6"
+                autocomplete="off"
+                required
+              >
+            </label>
+
+            <button type="submit" class="primary-btn">
+              그룹 참여
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <p id="group-message" role="status"></p>
+
       <section class="panel">
-
-        <h3>공동 가계부 참여하기</h3>
-
-        <p class="group-description">
-          친구에게 받은 초대 코드를 입력하세요.
+        <h3>나의 공동 가계부</h3>
+        <div id="group-list" class="group-list"></div>
+        <p id="group-empty" class="empty-message">
+          아직 참여한 공동 가계부가 없습니다.
         </p>
 
-        <form id="join-group-form">
-
-          <label>
-            초대 코드
-
-            <input
-              type="text"
-              id="invite-code"
-              placeholder="6자리 초대 코드"
-              minlength="6"
-              maxlength="6"
-              autocomplete="off"
-              required
-            >
-          </label>
-
-          <button type="submit" class="primary-btn">
-            그룹 참여
-          </button>
-
-        </form>
-
       </section>
-
-    </div>
-
-    <p id="group-message" role="status"></p>
-
-    <!-- 그룹 목록 -->
-
-    <section class="panel">
-
-      <h3>나의 공동 가계부</h3>
-
-      <div id="group-list" class="group-list"></div>
-
-      <p id="group-empty" class="empty-message">
-        아직 참여한 공동 가계부가 없습니다.
-      </p>
-
-    </section>
-
-    <!-- 그룹 상세 -->
-
-    <section
-      id="group-detail"
-      class="panel"
-      hidden
-    >
-
+      <!-- 그룹 상세 -->
+      <section
+        id="group-detail"
+        class="panel"
+        hidden
+      >
       <div class="detail-header">
-
         <h2 id="detail-name"></h2>
 
         <button
@@ -198,35 +151,23 @@
         >
           닫기
         </button>
-
       </div>
 
       <p id="detail-description"></p>
-
       <div class="group-info-grid">
-
         <div class="group-info-card">
-
           <span>목표 모금액</span>
-
           <strong id="detail-target">0원</strong>
-
         </div>
 
         <div class="group-info-card">
-
           <span>구성원 수</span>
-
           <strong id="detail-member-count">0명</strong>
-
         </div>
 
         <div class="group-info-card">
-
           <span>초대 코드</span>
-
           <strong id="detail-invite-code"></strong>
-
           <button
             type="button"
             id="copy-invite-btn"
@@ -234,114 +175,81 @@
           >
             코드 복사
           </button>
-
         </div>
-
       </div>
 
       <h3>그룹 구성원</h3>
 
       <div id="member-list"></div>
 
-      <!-- =========================
-            공동 자금 관리
-        ========================= -->
-
-        <div id="group-finance" hidden>
-
-        <hr class="finance-divider">
-
-        <h2>공동 자금 현황</h2>
-
+      <!-- 공동 자금 관리 -->
+      <div id="group-finance" hidden>
+      <hr class="finance-divider">
+      <h2>공동 자금 현황</h2>
         <div class="finance-summary">
-
-            <div class="finance-card">
+          <div class="finance-card">
             <span>총 납입액</span>
-            <strong id="finance-contribution"
-                    class="finance-positive">
+            <strong id="finance-contribution" class="finance-positive">
                 0원
             </strong>
+          </div>
+            <div class="finance-card">
+              <span>총 지출액</span>
+              <strong id="finance-expense" class="finance-negative">
+                  0원
+              </strong>
             </div>
 
             <div class="finance-card">
-            <span>총 지출액</span>
-            <strong id="finance-expense"
-                    class="finance-negative">
-                0원
-            </strong>
+              <span>공동 잔액</span>
+              <strong id="finance-balance">
+                  0원
+              </strong>
             </div>
+          </div>
 
-            <div class="finance-card">
-            <span>공동 잔액</span>
-            <strong id="finance-balance">
-                0원
-            </strong>
-            </div>
-
-        </div>
-
-        <!-- 목표 모금액 -->
-
-        <div class="finance-progress">
-
+          <div class="finance-progress">
             <div class="finance-progress-header">
-
-            <strong>목표 모금 달성률</strong>
-
-            <span id="finance-progress-rate">
-                0%
-            </span>
-
+              <strong>목표 모금 달성률</strong>
+              <span id="finance-progress-rate">
+                  0%
+              </span>
             </div>
 
             <div class="finance-progress-track">
 
             <div id="finance-progress-bar"></div>
 
-            </div>
-
-            <p id="finance-progress-text"></p>
-
+          </div>
+          <p id="finance-progress-text"></p>
         </div>
 
-        <!-- 공동 거래 등록 -->
-
         <hr class="finance-divider">
-
         <h2>공동 거래 등록</h2>
-
         <form id="group-transaction-form">
-
-            <div class="finance-form-grid">
-
+          <div class="finance-form-grid">
             <label>
-                거래 유형
-
-                <select id="group-type" required>
-
+              거래 유형
+              <select id="group-type" required>
                 <option value="contribution">
                     납입
                 </option>
-
                 <option value="expense">
                     지출
                 </option>
-
-                </select>
+              </select>
             </label>
 
             <label>
-                카테고리
-
-                <select id="group-category" required>
+              카테고리
+              <select id="group-category" required>
                 <option value="납입">납입</option>
-                </select>
+              </select>
             </label>
 
             <label>
-                금액
-
-                <input
+              금액
+              <input
                 type="number"
                 id="group-amount"
                 min="1"
@@ -349,171 +257,126 @@
                 step="1"
                 placeholder="금액 입력"
                 required
-                >
+              >
             </label>
 
             <label>
-                날짜
-
-                <input
+              날짜
+              <input
                 type="date"
                 id="group-date"
                 required
-                >
+              >
             </label>
+          </div>
 
-            </div>
-
-            <label>
+          <label>
             거래 설명
-
             <input
-                type="text"
-                id="group-transaction-description"
-                placeholder="예: 여행 경비 납입"
-                maxlength="100"
+              type="text"
+              id="group-transaction-description"
+              placeholder="ex) 여행 경비 납입"
+              maxlength="100"
             >
-            </label>
+          </label>
 
-            <button type="submit" class="primary-btn">
+          <button type="submit" class="primary-btn">
             공동 거래 등록
-            </button>
-
+          </button>
         </form>
 
         <p id="finance-message" role="status"></p>
 
-        <!-- 구성원별 납입 현황 -->
-
         <hr class="finance-divider">
-
         <h2>구성원별 납입 현황</h2>
-
         <div id="finance-member-list"></div>
 
-        <!-- 공동 거래 내역 -->
-
         <hr class="finance-divider">
-
         <h2>공동 거래 내역</h2>
-
         <div class="finance-table-wrapper">
-
-            <table class="finance-table">
-
+          <table class="finance-table">
             <thead>
-                <tr>
-                <th>날짜</th>
-                <th>등록자</th>
-                <th>유형</th>
-                <th>카테고리</th>
-                <th>설명</th>
-                <th>금액</th>
-                <th>관리</th>
-                </tr>
+              <tr>
+              <th>날짜</th>
+              <th>등록자</th>
+              <th>유형</th>
+              <th>카테고리</th>
+              <th>설명</th>
+              <th>금액</th>
+              <th>관리</th>
+              </tr>
             </thead>
-
             <tbody id="group-transaction-list"></tbody>
-
-            </table>
-
+          </table>
         </div>
-
         <p id="finance-empty" class="empty-message">
             등록된 공동 거래가 없습니다.
         </p>
 
-        <!-- 공동 소비 분석 -->
-
         <hr class="finance-divider">
-
         <h2>공동 소비 분석</h2>
-
         <div class="finance-chart-container">
-
-            <canvas id="group-expense-chart"></canvas>
-
+          <canvas id="group-expense-chart"></canvas>
         </div>
 
-        <div id="finance-analysis"
-            class="finance-analysis"></div>
+        <div id="finance-analysis" class="finance-analysis"></div>
+          <hr class="finance-divider">
+          <h2>자동 정산</h2>
+          <p class="group-description">
+              현재 그룹 구성원이 공동 지출을
+              동일하게 부담하는 방식으로 계산합니다.
+          </p>
 
-        <!-- 자동 정산 -->
-
-        <hr class="finance-divider">
-
-        <h2>자동 정산</h2>
-
-        <p class="group-description">
-            현재 그룹 구성원이 공동 지출을
-            동일하게 부담하는 방식으로 계산합니다.
-        </p>
-
-        <div class="finance-summary">
-
+          <div class="finance-summary">
             <div class="finance-card">
-            <span>기본 1인당 부담액</span>
-            <strong id="settlement-share">
-                0원
-            </strong>
+              <span>기본 1인당 부담액</span>
+              <strong id="settlement-share">
+                  0원
+              </strong>
             </div>
 
             <div class="finance-card">
-            <span>총 반환 예정액</span>
-            <strong id="settlement-refund"
-                    class="finance-positive">
-                0원
-            </strong>
+              <span>총 반환 예정액</span>
+              <strong id="settlement-refund" class="finance-positive">
+                  0원
+              </strong>
             </div>
 
             <div class="finance-card">
-            <span>총 추가 납입액</span>
-            <strong id="settlement-additional"
-                    class="finance-negative">
-                0원
-            </strong>
+              <span>총 추가 납입액</span>
+              <strong id="settlement-additional" class="finance-negative">
+                  0원
+              </strong>
             </div>
+          </div>
 
-        </div>
-
-        <div class="finance-table-wrapper">
-
+          <div class="finance-table-wrapper">
             <table class="finance-table">
-
-            <thead>
-                <tr>
-                <th>구성원</th>
-                <th>납입액</th>
-                <th>부담액</th>
-                <th>정산 결과</th>
-                </tr>
-            </thead>
-
-            <tbody id="settlement-list"></tbody>
-
+              <thead>
+                  <tr>
+                  <th>구성원</th>
+                  <th>납입액</th>
+                  <th>부담액</th>
+                  <th>정산 결과</th>
+                  </tr>
+              </thead>
+              <tbody id="settlement-list"></tbody>
             </table>
+          </div>
 
+          <p id="settlement-message" class="finance-analysis"></p>
         </div>
 
-        <p id="settlement-message"
-            class="finance-analysis"></p>
+        <p class="group-notice">
+          공동 가계부는 실제 송금이나 결제가 아닌
+          자금 기록 및 관리 서비스입니다.
+        </p>
+      </section>
+    </main>
 
-        </div>
-
-      <p class="group-notice">
-        공동 가계부는 실제 송금이나 결제가 아닌
-        자금 기록 및 관리 서비스입니다.
-      </p>
-
-    </section>
-
-  </main>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-<script src="api.js"></script>
-<script src="groupFinance.js"></script>
-<script src="groups.js"></script>
-
-</body>
-
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <script src="api.js"></script>
+  <script src="groupFinance.js"></script>
+  <script src="groups.js"></script>
+  </body>
 </html>

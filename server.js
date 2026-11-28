@@ -15,7 +15,6 @@ const {
 const authenticateToken = require("./middleware/auth");
 const groupRoutes = require("./routes/groups");
 const groupFinanceRoutes = require("./routes/groupTransactions");
-
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -48,24 +47,19 @@ function asyncHandler(handler) {
   };
 }
 
-// =========================
-// 서버 상태 확인
-// =========================
 
+// 서버 상태 확인
 app.get("/api/health", (req, res) => {
   res.json({
     message: "EMM 서버 정상 작동!"
   });
 });
 
-// =========================
-// 회원가입
-// =========================
 
+// 회원가입
 app.post(
   "/api/auth/register",
   asyncHandler(async (req, res) => {
-
     const {
       name,
       email,
@@ -127,8 +121,7 @@ app.post(
     }
 
     // 비밀번호 해싱
-    const passwordHash =
-      await bcrypt.hash(password, 12);
+    const passwordHash = await bcrypt.hash(password, 12);
 
     try {
       await run(
@@ -141,31 +134,25 @@ app.post(
           passwordHash
         ]
       );
-
     } catch (error) {
       if (error.code === "SQLITE_CONSTRAINT") {
         return res.status(409).json({
           message: "이미 사용 중인 이메일입니다."
         });
       }
-
       throw error;
     }
-
     res.status(201).json({
       message: "회원가입이 완료되었습니다."
     });
   })
 );
 
-// =========================
-// 로그인
-// =========================
 
+// 로그인
 app.post(
   "/api/auth/login",
   asyncHandler(async (req, res) => {
-
     const { email, password } = req.body || {};
 
     if (
@@ -178,8 +165,7 @@ app.post(
       });
     }
 
-    const normalizedEmail =
-      email.trim().toLowerCase();
+    const normalizedEmail = email.trim().toLowerCase();
 
     const user = await get(
       "SELECT * FROM users WHERE email = ?",
@@ -228,10 +214,7 @@ app.post(
   })
 );
 
-// =========================
 // 로그인 사용자 정보 조회
-// =========================
-
 app.get(
   "/api/auth/me",
   authenticateToken,
@@ -249,20 +232,15 @@ app.get(
         message: "사용자를 찾을 수 없습니다."
       });
     }
-
     res.json(user);
   })
 );
 
-// =========================
 // 사용자별 거래 내역 조회
-// =========================
-
 app.get(
   "/api/transactions",
   authenticateToken,
   asyncHandler(async (req, res) => {
-
     const transactions = await all(
       `SELECT *
        FROM transactions
@@ -270,20 +248,16 @@ app.get(
        ORDER BY date DESC, id DESC`,
       [req.user.userId]
     );
-
     res.json(transactions);
   })
 );
 
-// =========================
-// 사용자별 거래 내역 등록
-// =========================
 
+// 사용자별 거래 내역 등록
 app.post(
   "/api/transactions",
   authenticateToken,
   asyncHandler(async (req, res) => {
-
     const {
       type,
       category,
@@ -296,7 +270,7 @@ app.post(
 
     const categories = {
       income: ["급여", "용돈", "부수입", "기타"],
-      expense: ["식비", "교통", "쇼핑", "주거", "문화", "기타"]
+      expense: ["식비", "교통", "쇼핑", "주거", "문화", "취미", "의료", "기타"]
     };
 
     if (
@@ -352,15 +326,11 @@ app.post(
   })
 );
 
-// =========================
 // 사용자별 거래 내역 삭제
-// =========================
-
 app.delete(
   "/api/transactions/:id",
   authenticateToken,
   asyncHandler(async (req, res) => {
-
     const id = Number(req.params.id);
 
     if (!Number.isSafeInteger(id) || id <= 0) {
@@ -390,15 +360,11 @@ app.delete(
   })
 );
 
-// =========================
 // 사용자별 월별 예산 조회
-// =========================
-
 app.get(
   "/api/budgets/:month",
   authenticateToken,
   asyncHandler(async (req, res) => {
-
     const { month } = req.params;
 
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
@@ -428,15 +394,11 @@ app.get(
   })
 );
 
-// =========================
 // 사용자별 월별 예산 저장
-// =========================
-
 app.put(
   "/api/budgets/:month",
   authenticateToken,
   asyncHandler(async (req, res) => {
-
     const { month } = req.params;
     const amount = Number(req.body?.amount);
 
@@ -456,7 +418,6 @@ app.put(
       `INSERT INTO budgets
        (user_id, month, amount)
        VALUES (?, ?, ?)
-
        ON CONFLICT(user_id, month)
        DO UPDATE SET amount = excluded.amount`,
       [
@@ -474,17 +435,11 @@ app.put(
   })
 );
 
-// =========================
 // 공동 가계부 API
-// =========================
-
 app.use("/api/groups", groupRoutes);
 app.use("/api/group-finance", groupFinanceRoutes);
 
-// =========================
 // 서버 오류 처리
-// =========================
-
 app.use((error, req, res, next) => {
   console.error(error);
 
@@ -503,20 +458,15 @@ app.use((error, req, res, next) => {
   });
 });
 
-// =========================
 // 서버 시작
-// =========================
-
 async function startServer() {
   try {
     await initializeDatabase();
-
     app.listen(PORT, "0.0.0.0", () => {
       console.log(
         `EMM 서버 실행: http://localhost:${PORT}`
       );
     });
-
   } catch (error) {
     console.error("서버 시작 실패:", error);
     process.exit(1);

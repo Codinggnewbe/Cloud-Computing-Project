@@ -121,9 +121,7 @@ async function initializeDatabase() {
         user_id INTEGER NOT NULL,
         month TEXT NOT NULL,
         amount INTEGER NOT NULL CHECK(amount > 0),
-
         UNIQUE(user_id, month),
-
         FOREIGN KEY(user_id)
           REFERENCES users(id) ON DELETE CASCADE
       )
@@ -135,32 +133,22 @@ async function initializeDatabase() {
       ON transactions(user_id, date)
     `);
 
-
-    // =========================
     // 공동 가계부 거래 테이블
-    // =========================
-
     await run(`
       CREATE TABLE IF NOT EXISTS group_transactions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         group_id INTEGER NOT NULL,
         user_id INTEGER NOT NULL,
-
         type TEXT NOT NULL
           CHECK(type IN ('contribution', 'expense')),
-
         category TEXT NOT NULL,
-
         amount INTEGER NOT NULL
           CHECK(amount > 0),
-
         description TEXT DEFAULT '',
         date TEXT NOT NULL,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-
         FOREIGN KEY(group_id)
           REFERENCES groups(id) ON DELETE CASCADE,
-
         FOREIGN KEY(user_id)
           REFERENCES users(id)
       )
@@ -173,10 +161,7 @@ async function initializeDatabase() {
 
     await run("COMMIT");
 
-    // =========================
     // 공동 가계부 테이블 생성
-    // =========================
-
     await run(`
       CREATE TABLE IF NOT EXISTS groups (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -187,16 +172,12 @@ async function initializeDatabase() {
         invite_code TEXT NOT NULL UNIQUE,
         owner_id INTEGER NOT NULL,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-
         FOREIGN KEY(owner_id)
           REFERENCES users(id)
       )
     `);
 
-    // =========================
     // 공동 가계부 구성원 테이블
-    // =========================
-
     await run(`
       CREATE TABLE IF NOT EXISTS group_members (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -205,12 +186,9 @@ async function initializeDatabase() {
         role TEXT NOT NULL DEFAULT 'member'
           CHECK(role IN ('owner', 'member')),
         joined_at TEXT DEFAULT CURRENT_TIMESTAMP,
-
         UNIQUE(group_id, user_id),
-
         FOREIGN KEY(group_id)
           REFERENCES groups(id) ON DELETE CASCADE,
-
         FOREIGN KEY(user_id)
           REFERENCES users(id) ON DELETE CASCADE
       )

@@ -1,45 +1,27 @@
-const loginForm =
-  document.getElementById("login-form");
+const loginForm = document.getElementById("login-form");
 
-const registerForm =
-  document.getElementById("register-form");
+const registerForm = document.getElementById("register-form");
 
-const messageElement =
-  document.getElementById("auth-message");
+const messageElement = document.getElementById("auth-message");
 
 // 메시지 표시
 function showMessage(message, success = false) {
   messageElement.textContent = message;
-
-  messageElement.style.color =
-    success ? "#16a34a" : "#dc2626";
+  messageElement.style.color = success ? "#16a34a" : "#dc2626";
 }
 
-// =========================
 // 회원가입
-// =========================
-
 if (registerForm) {
-
   registerForm.addEventListener(
     "submit",
     async (event) => {
-
       event.preventDefault();
 
-      const name =
-        document.getElementById("name").value.trim();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
 
-      const email =
-        document.getElementById("email").value.trim();
-
-      const password =
-        document.getElementById("password").value;
-
-      const passwordConfirm =
-        document.getElementById(
-          "password-confirm"
-        ).value;
+      const passwordConfirm = document.getElementById("password-confirm").value;
 
       if (password !== passwordConfirm) {
         showMessage("비밀번호가 일치하지 않습니다.");
@@ -50,24 +32,17 @@ if (registerForm) {
         showMessage(
           "비밀번호는 8자 이상이어야 합니다."
         );
-
         return;
       }
 
-      const button =
-        registerForm.querySelector(
-          'button[type="submit"]'
-        );
-
+      const button = registerForm.querySelector('button[type="submit"]');
       button.disabled = true;
 
       try {
-
         const response = await fetch(
           "/api/auth/register",
           {
             method: "POST",
-
             headers: {
               "Content-Type": "application/json"
             },
@@ -98,7 +73,6 @@ if (registerForm) {
 
       } catch (error) {
         console.error(error);
-
         showMessage(
           "회원가입 중 오류가 발생했습니다."
         );
@@ -110,38 +84,25 @@ if (registerForm) {
   );
 }
 
-// =========================
 // 로그인
-// =========================
-
 if (loginForm) {
-
   loginForm.addEventListener(
     "submit",
     async (event) => {
-
       event.preventDefault();
 
-      const email =
-        document.getElementById("email").value.trim();
+      const email = document.getElementById("email").value.trim();
 
-      const password =
-        document.getElementById("password").value;
-
-      const button =
-        loginForm.querySelector(
-          'button[type="submit"]'
-        );
+      const password = document.getElementById("password").value;
+      const button = loginForm.querySelector('button[type="submit"]');
 
       button.disabled = true;
 
       try {
-
         const response = await fetch(
           "/api/auth/login",
           {
             method: "POST",
-
             headers: {
               "Content-Type": "application/json"
             },
@@ -169,7 +130,6 @@ if (loginForm) {
         showMessage("로그인 성공", true);
 
         window.location.replace("index.html");
-
       } catch (error) {
         console.error(error);
 
