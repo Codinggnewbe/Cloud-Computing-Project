@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>EMM | 공동 가계부</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="groups.css">
+</head>
+
+<body>
+
+  <header class="header">
+
+    <div class="header-inner">
+
+      <div>
+        <h1>EMM</h1>
+        <p>Efficient Money Management</p>
+      </div>
+
+      <div class="header-user">
+
+        <span id="user-name" class="header-label">
+          사용자
+        </span>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="logout-btn"
+        >
+          로그아웃
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="container" id="dashboard" hidden>
+
+    <!-- 메뉴 -->
+
+    <nav class="main-nav">
+
+      <a href="index.html">
+        개인 가계부
+      </a>
+
+      <a href="groups.html" class="active">
+        공동 가계부
+      </a>
+
+    </nav>
+
+    <!-- 소개 -->
+
+    <section class="welcome">
+
+      <h2>공동 가계부</h2>
+
+      <p>
+        친구들과 여행, 모임, 회비 등의
+        공동 자금을 관리하세요.
+      </p>
+
+    </section>
+
+    <!-- 그룹 생성 및 참여 -->
+
+    <div class="group-actions">
+
+      <section class="panel">
+
+        <h3>새로운 공동 가계부 만들기</h3>
+
+        <form id="create-group-form">
+
+          <label>
+            그룹 이름
+
+            <input
+              type="text"
+              id="group-name"
+              placeholder="예: 제주도 여행"
+              minlength="2"
+              maxlength="50"
+              required
+            >
+          </label>
+
+          <label>
+            그룹 설명
+
+            <textarea
+              id="group-description"
+              placeholder="그룹의 목적을 입력하세요."
+              maxlength="200"
+              rows="3"
+            ></textarea>
+
+          </label>
+
+          <label>
+            목표 모금액
+
+            <input
+              type="number"
+              id="target-amount"
+              min="0"
+              step="1"
+              value="0"
+              required
+            >
+          </label>
+
+          <button type="submit" class="primary-btn">
+            공동 가계부 생성
+          </button>
+
+        </form>
+
+      </section>
+
+      <section class="panel">
+
+        <h3>공동 가계부 참여하기</h3>
+
+        <p class="group-description">
+          친구에게 받은 초대 코드를 입력하세요.
+        </p>
+
+        <form id="join-group-form">
+
+          <label>
+            초대 코드
+
+            <input
+              type="text"
+              id="invite-code"
+              placeholder="6자리 초대 코드"
+              minlength="6"
+              maxlength="6"
+              autocomplete="off"
+              required
+            >
+          </label>
+
+          <button type="submit" class="primary-btn">
+            그룹 참여
+          </button>
+
+        </form>
+
+      </section>
+
+    </div>
+
+    <p id="group-message" role="status"></p>
+
+    <!-- 그룹 목록 -->
+
+    <section class="panel">
+
+      <h3>나의 공동 가계부</h3>
+
+      <div id="group-list" class="group-list"></div>
+
+      <p id="group-empty" class="empty-message">
+        아직 참여한 공동 가계부가 없습니다.
+      </p>
+
+    </section>
+
+    <!-- 그룹 상세 -->
+
+    <section
+      id="group-detail"
+      class="panel"
+      hidden
+    >
+
+      <div class="detail-header">
+
+        <h2 id="detail-name"></h2>
+
+        <button
+          type="button"
+          id="close-detail-btn"
+          class="logout-btn"
+        >
+          닫기
+        </button>
+
+      </div>
+
+      <p id="detail-description"></p>
+
+      <div class="group-info-grid">
+
+        <div class="group-info-card">
+
+          <span>목표 모금액</span>
+
+          <strong id="detail-target">0원</strong>
+
+        </div>
+
+        <div class="group-info-card">
+
+          <span>구성원 수</span>
+
+          <strong id="detail-member-count">0명</strong>
+
+        </div>
+
+        <div class="group-info-card">
+
+          <span>초대 코드</span>
+
+          <strong id="detail-invite-code"></strong>
+
+          <button
+            type="button"
+            id="copy-invite-btn"
+            class="secondary-btn"
+          >
+            코드 복사
+          </button>
+
+        </div>
+
+      </div>
+
+      <h3>그룹 구성원</h3>
+
+      <div id="member-list"></div>
+
+      <p class="group-notice">
+        공동 가계부는 실제 송금이나 결제가 아닌
+        자금 기록 및 관리 서비스입니다.
+      </p>
+
+    </section>
+
+  </main>
+
+  <script src="api.js"></script>
+  <script src="groups.js"></script>
+
+</body>
+
+</html>

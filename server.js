@@ -12,8 +12,8 @@ const {
   initializeDatabase
 } = require("./db");
 
-const authenticateToken =
-  require("./middleware/auth");
+const authenticateToken = require("./middleware/auth");
+const groupRoutes = require("./routes/groups");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -472,6 +472,12 @@ app.put(
     });
   })
 );
+
+// =========================
+// 공동 가계부 API
+// =========================
+
+app.use("/api/groups", groupRoutes);
 
 // =========================
 // 서버 오류 처리

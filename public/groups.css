@@ -1,0 +1,217 @@
+/* =========================
+   공동 가계부
+========================= */
+
+.group-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.group-actions form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.group-actions .primary-btn {
+  margin-top: 0;
+}
+
+.group-actions textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.group-description {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#invite-code {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#group-message {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.group-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.group-item {
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  min-width: 0;
+}
+
+.group-item h3 {
+  margin: 0 0 10px;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+.group-item p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.group-role {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.group-role.owner {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.group-target {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2563eb;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+
+.group-open-btn {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.group-open-btn:hover {
+  background: #dbeafe;
+}
+
+/* 그룹 상세 정보 */
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.detail-header h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#detail-description {
+  color: #64748b;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.group-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.group-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.group-info-card span {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.group-info-card strong {
+  font-size: 24px;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+.secondary-btn {
+  padding: 9px 12px;
+  border: 1px solid #bfdbfe;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.member-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 12px;
+}
+
+.member-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.group-notice {
+  margin-top: 25px;
+  padding: 15px;
+  background: #eff6ff;
+  border-radius: 8px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+
+  .group-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .group-list {
+    grid-template-columns: 1fr;
+  }
+
+  .group-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+}

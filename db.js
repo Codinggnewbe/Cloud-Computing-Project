@@ -137,11 +137,60 @@ async function initializeDatabase() {
 
     await run("COMMIT");
 
+    // =========================
+    // 공동 가계부 테이블 생성
+    // =========================
+
+    await run(`
+      CREATE TABLE IF NOT EXISTS groups (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        description TEXT DEFAULT '',
+        target_amount INTEGER NOT NULL DEFAULT 0
+          CHECK(target_amount >= 0),
+        invite_code TEXT NOT NULL UNIQUE,
+        owner_id INTEGER NOT NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+        FOREIGN KEY(owner_id)
+          REFERENCES users(id)
+      )
+    `);
+
+    // =========================
+    // 공동 가계부 구성원 테이블
+    // =========================
+
+    await run(`
+      CREATE TABLE IF NOT EXISTS group_members (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        group_id INTEGER NOT NULL,
+        user_id INTEGER NOT NULL,
+        role TEXT NOT NULL DEFAULT 'member'
+          CHECK(role IN ('owner', 'member')),
+        joined_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+        UNIQUE(group_id, user_id),
+
+        FOREIGN KEY(group_id)
+          REFERENCES groups(id) ON DELETE CASCADE,
+
+        FOREIGN KEY(user_id)
+          REFERENCES users(id) ON DELETE CASCADE
+      )
+    `);
+
+    await run(`
+      CREATE INDEX IF NOT EXISTS idx_group_members_user
+      ON group_members(user_id)
+    `);
+
     console.log("SQLite 데이터베이스 연결 성공");
     console.log("회원 테이블 준비 완료");
     console.log("거래 테이블 준비 완료");
     console.log("예산 테이블 준비 완료");
-
+    console.log("공동 가계부 테이블 준비 완료");
+    console.log("그룹 구성원 테이블 준비 완료");
   } catch (error) {
     await run("ROLLBACK");
     throw error;
